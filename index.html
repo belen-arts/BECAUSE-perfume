@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BECAUSE — The Only Honest Perfume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=EB+Garamond:ital,wght@0,400;0,500;1,300;1,400;1,500&family=IBM+Plex+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================
+   ROOT & RESET
+============================================ */
+:root {
+  --black:    #0b0b0b;
+  --ink:      #111111;
+  --panel:    #161616;
+  --grey-dk:  #252525;
+  --grey-md:  #444444;
+  --grey-lt:  #888888;
+  --cream:    #ede8df;
+  --cream-dk: #c8c2b6;
+  --red:      #c8321e;
+  --red-dim:  rgba(200,50,30,0.12);
+  --red-glow: rgba(200,50,30,0.06);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ============================================
+   CUSTOM CURSOR
+============================================ */
+.cursor-dot {
+  position: fixed;
+  width: 6px; height: 6px;
+  background: var(--red);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.05s linear;
+  mix-blend-mode: normal;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(200,50,30,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+
+.cursor-ring.expand {
+  width: 52px; height: 52px;
+  border-color: rgba(200,50,30,0.8);
+}
+
+/* Cursor trails */
+.trail {
+  position: fixed;
+  width: 3px; height: 3px;
+  background: var(--red);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9997;
+  transform: translate(-50%,-50%);
+  opacity: 0;
+  animation: trailFade 0.6s ease forwards;
+}
+
+@keyframes trailFade {
+  0% { opacity: 0.5; transform: translate(-50%,-50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(0); }
+}
+
+/* ============================================
+   GRAIN OVERLAY
+============================================ */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%; height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.7;
+  animation: grainShift 0.5s steps(1) infinite;
+}
+
+@keyframes grainShift {
+  0%   { transform: translate(0,0); }
+  10%  { transform: translate(-3%,-4%); }
+  20%  { transform: translate(4%,2%); }
+  30%  { transform: translate(-2%,5%); }
+  40%  { transform: translate(3%,-3%); }
+  50%  { transform: translate(-4%,1%); }
+  60%  { transform: translate(2%,4%); }
+  70%  { transform: translate(-1%,-2%); }
+  80%  { transform: translate(4%,3%); }
+  90%  { transform: translate(-3%,0%); }
+  100% { transform: translate(1%,-4%); }
+}
+
+/* ============================================
+   HORIZONTAL SCANLINE (vital sign)
+============================================ */
+.scanline {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--red) 40%, rgba(200,50,30,0.3) 60%, transparent 100%);
+  z-index: 9989;
+  animation: scanDown 8s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes scanDown {
+  0%   { top: 0%; opacity: 0; }
+  5%   { opacity: 0.4; }
+  95%  { opacity: 0.4; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ============================================
+   BOTTLE SILHOUETTES
+============================================ */
+.bottle-silhouette { pointer-events: none; user-select: none; }
+
+.hero-bottles {
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 38vw;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2vw;
+  padding-right: 4vw;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-bottle-a {
+  height: 70vh;
+  opacity: 0;
+  animation: bottleRise 1.8s cubic-bezier(0.16,1,0.3,1) 0.9s forwards;
+  filter: drop-shadow(0 60px 100px rgba(200,50,30,0.1));
+}
+
+.hero-bottle-b {
+  height: 50vh;
+  opacity: 0;
+  animation: bottleRise 1.8s cubic-bezier(0.16,1,0.3,1) 1.2s forwards;
+  margin-top: 10vh;
+  filter: drop-shadow(0 40px 70px rgba(200,50,30,0.07));
+}
+
+@keyframes bottleRise {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Slow float on hero bottles */
+.hero-bottle-a svg { animation: floatA 9s ease-in-out infinite alternate; }
+.hero-bottle-b svg { animation: floatB 11s ease-in-out infinite alternate; }
+
+@keyframes floatA {
+  from { transform: translateY(0px) rotate(-0.5deg); }
+  to   { transform: translateY(-18px) rotate(0.5deg); }
+}
+@keyframes floatB {
+  from { transform: translateY(0px) rotate(0.3deg); }
+  to   { transform: translateY(-12px) rotate(-0.3deg); }
+}
+
+/* Manifesto cell bottle */
+.m-bottle {
+  position: absolute;
+  bottom: 2rem; right: 2rem;
+  height: 70px;
+  opacity: 0.1;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.m-cell:hover .m-bottle { opacity: 0.2; transform: translateY(-4px); }
+
+/* Result spacer bottle */
+.need-reveal-bottle {
+  width: 44px;
+  opacity: 0.14;
+  filter: drop-shadow(0 0 24px rgba(200,50,30,0.35));
+  animation: breathe 5s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from { opacity: 0.1; transform: translateY(0); }
+  to   { opacity: 0.22; transform: translateY(-8px); }
+}
+
+/* ============================================
+   SECTION: HERO
+============================================ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 6vw;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--grey-dk);
+}
+
+/* Huge background letterform */
+.hero-ghost {
+  position: absolute;
+  top: 50%;
+  left: -3vw;
+  transform: translateY(-52%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(200px, 32vw, 480px);
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200,50,30,0.06);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  animation: ghostBreath 12s ease-in-out infinite alternate;
+}
+
+@keyframes ghostBreath {
+  from { transform: translateY(-52%) scaleX(1); }
+  to   { transform: translateY(-50%) scaleX(1.02); }
+}
+
+/* Thin horizontal rule that cuts through */
+.hero-rule {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: var(--grey-dk);
+  top: 52%;
+  animation: ruleReveal 1.8s cubic-bezier(0.16,1,0.3,1) 0.5s both;
+  transform-origin: left;
+}
+
+@keyframes ruleReveal {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 6vw;
+  align-items: end;
+  width: 100%;
+}
+
+.hero-wordmark {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(72px, 14vw, 200px);
+  letter-spacing: 0.02em;
+  line-height: 0.85;
+  color: var(--cream);
+  opacity: 0;
+  animation: wordmarkIn 1.2s cubic-bezier(0.16,1,0.3,1) 0.3s forwards;
+}
+
+.hero-wordmark em {
+  display: block;
+  color: var(--red);
+  font-style: normal;
+}
+
+@keyframes wordmarkIn {
+  from { opacity: 0; transform: translateY(40px) skewY(2deg); }
+  to   { opacity: 1; transform: translateY(0) skewY(0); }
+}
+
+.hero-right {
+  padding-bottom: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.8s forwards;
+}
+
+.hero-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--red);
+}
+
+.hero-statement {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--cream);
+  margin-bottom: 2.5rem;
+}
+
+.hero-sub {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--grey-lt);
+  line-height: 2.2;
+  border-left: 1px solid var(--grey-dk);
+  padding-left: 1.5rem;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 6vw;
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  color: var(--grey-md);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.5s forwards;
+}
+
+.hero-scroll::after {
+  content: '';
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--grey-md);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { width: 40px; opacity: 0.4; }
+  50% { width: 60px; opacity: 1; }
+}
+
+/* ============================================
+   SECTION: MANIFESTO STRIP
+============================================ */
+.manifesto {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--grey-dk);
+}
+
+.m-cell {
+  padding: 4rem 3rem;
+  border-right: 1px solid var(--grey-dk);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s ease;
+}
+
+.m-cell:last-child { border-right: none; }
+
+.m-cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--red-dim);
+  transform: translateY(100%);
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+
+.m-cell:hover::before { transform: translateY(0); }
+
+.m-num {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.m-need {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(32px, 3.5vw, 54px);
+  letter-spacing: 0.03em;
+  line-height: 0.9;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.m-truth {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--grey-lt);
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.m-cell:hover .m-truth { color: var(--cream-dk); }
+
+.m-note {
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-top: 2rem;
+  position: relative;
+  z-index: 1;
+  opacity: 0.6;
+}
+
+/* ============================================
+   SECTION: QUESTIONS (full-screen, sequential)
+============================================ */
+.questions-section {
+  position: relative;
+  border-bottom: 1px solid var(--grey-dk);
+}
+
+.q-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--grey-dk);
+}
+
+.q-banner-left {
+  padding: 3rem 6vw;
+  border-right: 1px solid var(--grey-dk);
+}
+
+.q-banner-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(28px, 4vw, 52px);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: var(--cream);
+}
+
+.q-banner-title span { color: var(--red); }
+
+.q-banner-right {
+  padding: 3rem 6vw;
+  display: flex;
+  align-items: center;
+}
+
+.q-banner-desc {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--grey-lt);
+  max-width: 45ch;
+}
+
+/* Question cards */
+.q-cards {
+  display: flex;
+  flex-direction: column;
+}
+
+.q-card {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  border-bottom: 1px solid var(--grey-dk);
+  min-height: 220px;
+  transition: background 0.3s ease;
+}
+
+.q-card:last-child { border-bottom: none; }
+.q-card:focus-within { background: rgba(200,50,30,0.03); }
+
+.q-num-col {
+  border-right: 1px solid var(--grey-dk);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 3rem 0 0;
+}
+
+.q-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: var(--grey-dk);
+  transition: color 0.3s ease;
+  line-height: 1;
+}
+
+.q-card:focus-within .q-num { color: var(--red); }
+
+.q-num-line {
+  flex: 1;
+  width: 1px;
+  background: var(--grey-dk);
+  margin-top: 1rem;
+  transition: background 0.3s ease;
+}
+
+.q-card:focus-within .q-num-line { background: var(--red); }
+
+.q-body {
+  padding: 3rem 6vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.q-label {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.q-card:focus-within .q-label { opacity: 1; }
+
+.q-prompt {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(18px, 2.2vw, 26px);
+  font-weight: 400;
+  color: var(--cream-dk);
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+.q-input, .q-textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--grey-dk);
+  outline: none;
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 300;
+  color: var(--cream);
+  width: 100%;
+  padding: 1rem 0;
+  transition: border-color 0.3s ease;
+  caret-color: var(--red);
+}
+
+.q-input::placeholder, .q-textarea::placeholder {
+  color: var(--grey-md);
+  font-style: italic;
+}
+
+.q-input:focus, .q-textarea:focus {
+  border-color: var(--red);
+}
+
+.q-textarea {
+  resize: none;
+  min-height: 100px;
+  line-height: 1.7;
+}
+
+/* Submit block */
+.q-submit {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  background: var(--panel);
+}
+
+.q-submit-spacer {
+  border-right: 1px solid var(--grey-dk);
+}
+
+.q-submit-body {
+  padding: 3rem 6vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.q-submit-note {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--grey-md);
+  line-height: 2.2;
+  max-width: 35ch;
+}
+
+.q-submit-note strong {
+  color: var(--cream-dk);
+  font-weight: 400;
+}
+
+.diagnose-btn {
+  background: var(--red);
+  border: none;
+  color: var(--cream);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  padding: 1.4rem 4rem;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.diagnose-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+  transform: translateX(-101%);
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+.diagnose-btn:hover::before { transform: translateX(0); }
+.diagnose-btn:hover { color: var(--red); }
+
+.diagnose-btn span { position: relative; z-index: 1; }
+
+.diagnose-btn:disabled {
+  background: var(--grey-dk);
+  color: var(--grey-md);
+  cursor: not-allowed;
+}
+
+.diagnose-btn:disabled::before { display: none; }
+
+/* Loading */
+.loading-bar {
+  display: none;
+  height: 2px;
+  background: var(--grey-dk);
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-bar.active { display: block; }
+
+.loading-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+  animation: loadPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes loadPulse {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+/* ============================================
+   SECTION: RESULT
+============================================ */
+.result-section {
+  display: none;
+  border-bottom: 1px solid var(--grey-dk);
+}
+
+.result-section.show { display: block; }
+
+/* Result header bar */
+.result-header {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  border-bottom: 1px solid var(--grey-dk);
+  background: var(--panel);
+}
+
+.result-header-spacer {
+  border-right: 1px solid var(--grey-dk);
+}
+
+.result-header-body {
+  padding: 1.5rem 6vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rh-label {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  text-transform: uppercase;
+}
+
+.rh-id {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--grey-md);
+}
+
+/* The big need reveal */
+.need-reveal {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  border-bottom: 1px solid var(--grey-dk);
+  min-height: 280px;
+  background: var(--red-glow);
+}
+
+.need-reveal-spacer {
+  border-right: 1px solid rgba(200,50,30,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.need-vert-text {
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.need-reveal-body {
+  padding: 4rem 6vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.need-prefix {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--grey-lt);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.need-word {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 11vw, 160px);
+  letter-spacing: 0.02em;
+  line-height: 0.85;
+  color: var(--cream);
+  min-height: 1em;
+  position: relative;
+}
+
+/* Slam animation */
+.need-word.slam {
+  animation: needSlam 0.5s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes needSlam {
+  from { 
+    opacity: 0; 
+    transform: scale(1.3) translateY(-20px);
+    filter: blur(20px);
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+.scent-name-reveal {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: clamp(22px, 2.8vw, 36px);
+  font-weight: 300;
+  color: var(--cream-dk);
+  margin-top: 1.5rem;
+  min-height: 1.5em;
+}
+
+/* Result body grid */
+.result-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.result-col {
+  padding: 4rem 6vw;
+}
+
+.result-col:first-child {
+  border-right: 1px solid var(--grey-dk);
+}
+
+.result-col:last-child {
+  background: var(--panel);
+}
+
+.r-label {
+  font-size: 8px;
+  letter-spacing: 0.35em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.r-tagline {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  min-height: 2em;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--grey-dk);
+}
+
+/* Note rows */
+.notes-block { margin-bottom: 3rem; }
+
+.note-row {
+  display: flex;
+  gap: 2rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--grey-dk);
+}
+
+.note-row:first-child { border-top: 1px solid var(--grey-dk); }
+
+.n-tier {
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  color: var(--red);
+  text-transform: uppercase;
+  width: 50px;
+  flex-shrink: 0;
+  padding-top: 3px;
+  opacity: 0.7;
+}
+
+.n-val {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--cream-dk);
+  line-height: 1.5;
+  min-height: 1.4em;
+}
+
+/* Truth box */
+.truth-box {
+  position: relative;
+  border: 1px solid var(--red);
+  padding: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.truth-box::before {
+  content: 'THE REAL REASON';
+  position: absolute;
+  top: -1px; left: 2rem;
+  background: var(--panel);
+  padding: 0 0.8rem;
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  color: var(--red);
+  text-transform: uppercase;
+}
+
+.truth-text {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--cream);
+  min-height: 3em;
+}
+
+.who-text {
+  font-family: 'EB Garamond', serif;
+  font-size: clamp(14px, 1.5vw, 16px);
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--grey-lt);
+  margin-bottom: 3rem;
+  min-height: 3em;
+}
+
+.bottle-text {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--grey-md);
+  min-height: 2em;
+}
+
+/* Result per-diagnosis bottle */
+.result-bottle-display {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  height: 180px;
+  opacity: 0;
+  transition: opacity 1s ease 0.5s;
+}
+.result-bottle-display.visible { opacity: 1; }
+.result-bottle-display svg {
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 20px 40px rgba(200,50,30,0.12));
+  animation: resultBottleFloat 7s ease-in-out infinite alternate;
+}
+@keyframes resultBottleFloat {
+  from { transform: translateY(0px) rotate(-0.4deg); }
+  to   { transform: translateY(-10px) rotate(0.4deg); }
+}
+
+/* Reset row */
+.reset-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  border-top: 1px solid var(--grey-dk);
+  background: var(--panel);
+}
+
+.reset-row-spacer { border-right: 1px solid var(--grey-dk); }
+
+.reset-row-body {
+  padding: 2rem 6vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reset-note {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--grey-md);
+}
+
+.reset-btn {
+  background: none;
+  border: 1px solid var(--grey-dk);
+  color: var(--grey-lt);
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  cursor: none;
+  transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ============================================
+   FOOTER
+============================================ */
+footer {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+}
+
+.footer-spacer {
+  border-right: 1px solid var(--grey-dk);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.f-dot {
+  width: 4px; height: 4px;
+  background: var(--red);
+  border-radius: 50%;
+}
+
+.footer-body {
+  padding: 3rem 6vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.f-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--cream);
+}
+
+.f-logo span { color: var(--red); }
+
+.f-center {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--grey-md);
+  text-align: center;
+}
+
+.f-right {
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  color: var(--grey-md);
+  text-align: right;
+  line-height: 2.2;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   SECTION: THE COLLECTION
+============================================ */
+.collection {
+  border-bottom: 1px solid var(--grey-dk);
+  display: grid;
+  grid-template-columns: 80px 1fr;
+}
+
+.collection.hidden {
+  display: none;
+}
+
+.collection-spacer {
+  border-right: 1px solid var(--grey-dk);
+}
+
+.collection-body {
+  padding: 8vh 6vw;
+}
+
+.collection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 6vh;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--grey-dk);
+}
+
+.collection-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(32px, 5vw, 64px);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--cream);
+}
+
+.collection-title span { color: var(--red); }
+
+.collection-subtitle {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--grey-lt);
+  max-width: 36ch;
+  text-align: right;
+  line-height: 1.7;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--grey-dk);
+}
+
+.col-item {
+  background: var(--black);
+  padding: 4rem 3rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s ease;
+  cursor: default;
+}
+
+.col-item::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 0;
+  background: var(--red-glow);
+  transition: height 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+
+.col-item:hover::before { height: 100%; }
+
+/* Bottle stage — where SVG lives */
+.col-bottle-stage {
+  height: clamp(180px, 22vw, 280px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.col-bottle-stage svg {
+  height: 100%;
+  width: auto;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1), filter 0.6s ease;
+  filter: drop-shadow(0 24px 48px rgba(0,0,0,0.6));
+}
+
+.col-item:hover .col-bottle-stage svg {
+  transform: translateY(-12px) scale(1.03);
+  filter: drop-shadow(0 36px 64px rgba(200,50,30,0.2));
+}
+
+/* Edition tag */
+.col-edition {
+  font-size: 8px;
+  letter-spacing: 0.35em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+  opacity: 0.8;
+}
+
+/* The need label — the "name" */
+.col-need {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(22px, 2.8vw, 36px);
+  letter-spacing: 0.06em;
+  color: var(--cream);
+  text-align: center;
+  line-height: 1;
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.col-scent-name {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: clamp(14px, 1.5vw, 17px);
+  font-weight: 300;
+  color: var(--grey-lt);
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.col-item:hover .col-scent-name { color: var(--cream-dk); }
+
+.col-divider {
+  width: 24px;
+  height: 1px;
+  background: var(--grey-dk);
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.col-item:hover .col-divider {
+  width: 48px;
+  background: var(--red);
+}
+
+.col-notes {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--grey-md);
+  text-align: center;
+  line-height: 2.2;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.col-item:hover .col-notes { color: var(--grey-lt); }
+
+.col-availability {
+  margin-top: auto;
+  padding-top: 2rem;
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  color: var(--grey-dk);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+  transition: color 0.4s ease;
+}
+
+.col-item:hover .col-availability { color: var(--grey-md); }
+
+/* ============================================
+   ANIMATIONS & UTILITIES
+============================================ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .manifesto { grid-template-columns: 1fr; }
+  .m-cell { border-right: none; border-bottom: 1px solid var(--grey-dk); }
+  .collection { grid-template-columns: 1fr; }
+  .collection-spacer { display: none; }
+  .collection-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .collection-subtitle { text-align: left; }
+  .collection-grid { grid-template-columns: 1fr; }
+  .q-banner { grid-template-columns: 1fr; }
+  .q-banner-left { border-right: none; border-bottom: 1px solid var(--grey-dk); }
+  .result-body { grid-template-columns: 1fr; }
+  .result-col:first-child { border-right: none; border-bottom: 1px solid var(--grey-dk); }
+  .footer-body { grid-template-columns: 1fr; gap: 1rem; }
+  .f-center, .f-right { text-align: left; }
+  .q-submit-body { flex-direction: column; gap: 2rem; align-items: flex-start; }
+  .reset-row-body { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+  .result-header-body { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="grain"></div>
+<div class="scanline"></div>
+
+<!-- ============================================
+     HERO
+============================================ -->
+<section class="hero">
+  <div class="hero-ghost">BECAUSE</div>
+  <div class="hero-rule"></div>
+
+  <!-- Bottle silhouettes — atmospheric, right side -->
+  <div class="hero-bottles" aria-hidden="true">
+    <!-- Bottle A: tall architectural, flat cap -->
+    <div class="hero-bottle-a bottle-silhouette">
+      <svg viewBox="0 0 120 400" fill="none" xmlns="http://www.w3.org/2000/svg" height="100%">
+        <!-- Cap: flat rectangular -->
+        <rect x="38" y="4" width="44" height="52" rx="1"
+          fill="rgba(237,232,223,0.06)" stroke="rgba(237,232,223,0.18)" stroke-width="0.8"/>
+        <!-- Inner cap detail -->
+        <rect x="44" y="10" width="32" height="40" rx="1"
+          fill="none" stroke="rgba(237,232,223,0.08)" stroke-width="0.5"/>
+        <!-- Neck -->
+        <rect x="46" y="56" width="28" height="28" rx="1"
+          fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.14)" stroke-width="0.8"/>
+        <!-- Shoulder curve -->
+        <path d="M 46 84 Q 36 100 28 112 L 28 360 L 92 360 L 92 112 Q 84 100 74 84 Z"
+          fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.14)" stroke-width="0.8"/>
+        <!-- Glass refraction line -->
+        <line x1="36" y1="116" x2="36" y2="356" stroke="rgba(237,232,223,0.06)" stroke-width="0.6"/>
+        <line x1="84" y1="116" x2="84" y2="356" stroke="rgba(237,232,223,0.04)" stroke-width="0.4"/>
+        <!-- Label area -->
+        <rect x="32" y="170" width="56" height="100"
+          fill="none" stroke="rgba(237,232,223,0.09)" stroke-width="0.5"/>
+        <!-- Label text marks -->
+        <line x1="38" y1="196" x2="82" y2="196" stroke="rgba(237,232,223,0.12)" stroke-width="0.4"/>
+        <line x1="42" y1="208" x2="78" y2="208" stroke="rgba(237,232,223,0.07)" stroke-width="0.4"/>
+        <line x1="42" y1="218" x2="72" y2="218" stroke="rgba(237,232,223,0.07)" stroke-width="0.4"/>
+        <line x1="38" y1="248" x2="82" y2="248" stroke="rgba(237,232,223,0.08)" stroke-width="0.3"/>
+        <!-- Base -->
+        <rect x="24" y="358" width="72" height="10" rx="1"
+          fill="rgba(237,232,223,0.08)" stroke="rgba(237,232,223,0.14)" stroke-width="0.8"/>
+        <!-- Red inner glow suggestion -->
+        <ellipse cx="60" cy="240" rx="18" ry="40"
+          fill="rgba(200,50,30,0.03)"/>
+      </svg>
+    </div>
+
+    <!-- Bottle B: round stopper, wider body -->
+    <div class="hero-bottle-b bottle-silhouette">
+      <svg viewBox="0 0 140 340" fill="none" xmlns="http://www.w3.org/2000/svg" height="100%">
+        <!-- Round stopper -->
+        <ellipse cx="70" cy="22" rx="20" ry="20"
+          fill="rgba(237,232,223,0.05)" stroke="rgba(237,232,223,0.16)" stroke-width="0.8"/>
+        <!-- Stopper inner -->
+        <ellipse cx="70" cy="22" rx="14" ry="14"
+          fill="none" stroke="rgba(237,232,223,0.07)" stroke-width="0.5"/>
+        <!-- Neck -->
+        <rect x="56" y="42" width="28" height="26" rx="1"
+          fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.13)" stroke-width="0.8"/>
+        <!-- Body — wider, more classic -->
+        <path d="M 56 68 Q 40 82 34 98 L 30 300 Q 30 308 38 310 L 102 310 Q 110 308 110 300 L 106 98 Q 100 82 84 68 Z"
+          fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.13)" stroke-width="0.8"/>
+        <!-- Refraction -->
+        <line x1="42" y1="102" x2="40" y2="305" stroke="rgba(237,232,223,0.06)" stroke-width="0.5"/>
+        <line x1="98" y1="102" x2="100" y2="305" stroke="rgba(237,232,223,0.04)" stroke-width="0.4"/>
+        <!-- Label -->
+        <rect x="36" y="148" width="68" height="88"
+          fill="none" stroke="rgba(237,232,223,0.08)" stroke-width="0.5"/>
+        <line x1="43" y1="172" x2="97" y2="172" stroke="rgba(237,232,223,0.11)" stroke-width="0.4"/>
+        <line x1="46" y1="184" x2="94" y2="184" stroke="rgba(237,232,223,0.07)" stroke-width="0.4"/>
+        <line x1="46" y1="194" x2="88" y2="194" stroke="rgba(237,232,223,0.07)" stroke-width="0.4"/>
+        <line x1="43" y1="218" x2="97" y2="218" stroke="rgba(237,232,223,0.07)" stroke-width="0.3"/>
+        <!-- Base -->
+        <rect x="26" y="308" width="88" height="10" rx="2"
+          fill="rgba(237,232,223,0.07)" stroke="rgba(237,232,223,0.13)" stroke-width="0.8"/>
+        <!-- Glow -->
+        <ellipse cx="70" cy="210" rx="22" ry="44"
+          fill="rgba(200,50,30,0.025)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-wordmark">
+      BE<em>CAUSE</em>
+    </div>
+    <div class="hero-right">
+      <div class="hero-eyebrow">Est. London, 2026 — The only honest perfume</div>
+      <p class="hero-statement">
+        Every perfume ever made has lied to you.
+        It promised transformation, seduction, arrival.
+        What it sold was something simpler
+        and far more human.
+      </p>
+      <p class="hero-sub">
+        We use AI to do what perfumers,<br>
+        marketers, and polite society cannot.<br><br>
+        It names the actual reason<br>
+        you want the scent.<br><br>
+        Not the fantasy.<br>
+        The need.
+      </p>
+    </div>
+  </div>
+
+  <div class="hero-scroll">Scroll to begin</div>
+</section>
+
+<!-- ============================================
+     MANIFESTO
+============================================ -->
+<section class="manifesto">
+  <div class="m-cell reveal">
+    <p class="m-num">— 001</p>
+    <h3 class="m-need">TO BELONG</h3>
+    <p class="m-truth">The scent you wear to the interview. The first dinner where you weren't sure you were dressed right. The room you needed to enter as someone else.</p>
+    <p class="m-note">Smells like: clean cedar, pressed linen, quiet confidence</p>
+    <!-- Bottle ghost -->
+    <svg class="m-bottle bottle-silhouette" viewBox="0 0 60 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="22" y="2" width="16" height="22" rx="1" fill="none" stroke="rgba(237,232,223,0.6)" stroke-width="0.8"/>
+      <rect x="24" y="24" width="12" height="14" rx="1" fill="none" stroke="rgba(237,232,223,0.5)" stroke-width="0.7"/>
+      <path d="M 24 38 Q 18 46 14 54 L 14 160 L 46 160 L 46 54 Q 42 46 36 38 Z" fill="none" stroke="rgba(237,232,223,0.5)" stroke-width="0.7"/>
+      <rect x="11" y="159" width="38" height="5" rx="1" fill="none" stroke="rgba(237,232,223,0.5)" stroke-width="0.7"/>
+    </svg>
+  </div>
+  <div class="m-cell reveal">
+    <p class="m-num">— 002</p>
+    <h3 class="m-need">TO BE REMEMBERED</h3>
+    <p class="m-truth">The scent people lean into. The one that stops someone in a supermarket aisle, years later, thinking of you. Without knowing why.</p>
+    <p class="m-note">Smells like: amber, warm skin, a room that held something important</p>
+    <!-- Bottle ghost: round stopper -->
+    <svg class="m-bottle bottle-silhouette" viewBox="0 0 70 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="35" cy="11" rx="10" ry="10" fill="none" stroke="rgba(237,232,223,0.6)" stroke-width="0.8"/>
+      <rect x="28" y="21" width="14" height="14" rx="1" fill="none" stroke="rgba(237,232,223,0.5)" stroke-width="0.7"/>
+      <path d="M 28 35 Q 18 46 16 58 L 14 158 Q 14 164 20 165 L 50 165 Q 56 164 56 158 L 54 58 Q 52 46 42 35 Z" fill="none" stroke="rgba(237,232,223,0.5)" stroke-width="0.7"/>
+      <rect x="10" y="163" width="50" height="5" rx="1" fill="none" stroke="rgba(237,232,223,0.5)" stroke-width="0.7"/>
+    </svg>
+  </div>
+  <div class="m-cell reveal">
+    <p class="m-num">— 003</p>
+    <h3 class="m-need">TO START OVER</h3>
+    <p class="m-truth">Worn on the first day of something new. When you needed to believe the past had no smell. That you could walk into a room without your history following you in.</p>
+    <p class="m-note">Smells like: rain on concrete, green stems, nothing that came before</p>
+    <!-- Bottle ghost: tall slender -->
+    <svg class="m-bottle bottle-silhouette" viewBox="0 0 50 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="18" y="2" width="14" height="16" rx="7" fill="none" stroke="rgba(237,232,223,0.6)" stroke-width="0.8"/>
+      <rect x="20" y="18" width="10" height="18" rx="1" fill="none" stroke="rgba(237,232,223,0.5)" stroke-width="0.7"/>
+      <path d="M 20 36 Q 14 48 12 58 L 12 158 L 38 158 L 38 58 Q 36 48 30 36 Z" fill="none" stroke="rgba(237,232,223,0.5)" stroke-width="0.7"/>
+      <rect x="9" y="157" width="32" height="5" rx="1" fill="none" stroke="rgba(237,232,223,0.5)" stroke-width="0.7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================================
+     THE COLLECTION
+============================================ -->
+
+
+<!-- ============================================
+     QUESTIONS
+============================================ -->
+<section class="questions-section">
+  <div class="q-banner">
+    <div class="q-banner-left">
+      <h2 class="q-banner-title">
+        Find your scent.<br>
+        <span>Name your need.</span>
+      </h2>
+    </div>
+    <div class="q-banner-right">
+      <p class="q-banner-desc">Answer honestly. The AI won't judge you. It will simply see you more clearly than you see yourself — and tell you what it finds.</p>
+    </div>
+  </div>
+
+  <div class="q-cards">
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-num-col">
+        <span class="q-num">1</span>
+        <div class="q-num-line"></div>
+      </div>
+      <div class="q-body">
+        <span class="q-label">The impression</span>
+        <p class="q-prompt">What do you want people to feel when you walk into a room?</p>
+        <input class="q-input" id="q1" type="text"
+          placeholder="Intimidated. Safe. Curious. Like they've missed something..."
+          maxlength="200">
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-num-col">
+        <span class="q-num">2</span>
+        <div class="q-num-line"></div>
+      </div>
+      <div class="q-body">
+        <span class="q-label">The moment</span>
+        <p class="q-prompt">When do you most want to be wearing a perfect scent?</p>
+        <input class="q-input" id="q2" type="text"
+          placeholder="At my ex's wedding. In the boardroom. At 2am, alone..."
+          maxlength="200">
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-num-col">
+        <span class="q-num">3</span>
+        <div class="q-num-line"></div>
+      </div>
+      <div class="q-body">
+        <span class="q-label">The admission</span>
+        <p class="q-prompt">What do you want — but would never say out loud?</p>
+        <textarea class="q-textarea" id="q3"
+          placeholder="To be the most interesting person in the room. To be left completely alone. For someone to ask where I got it..."
+          maxlength="500"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit -->
+  <div class="q-submit">
+    <div class="q-submit-spacer"></div>
+    <div class="q-submit-body">
+      <p class="q-submit-note">
+        <strong>The machine will be honest.</strong><br>
+        You might not like what it finds.<br>
+        That is the point.
+      </p>
+      <button class="diagnose-btn" id="diagnoseBtn">
+        <span>Tell me why —</span>
+      </button>
+    </div>
+  </div>
+  <div class="loading-bar" id="loadingBar"></div>
+</section>
+
+<!-- ============================================
+     RESULT
+============================================ -->
+<section class="result-section" id="resultSection">
+
+  <!-- Header bar -->
+  <div class="result-header">
+    <div class="result-header-spacer"></div>
+    <div class="result-header-body">
+      <span class="rh-label">Diagnosis complete</span>
+      <span class="rh-id" id="diagnosisId">BECAUSE / —</span>
+    </div>
+  </div>
+
+  <!-- Need reveal -->
+  <div class="need-reveal">
+    <div class="need-reveal-spacer">
+      <span class="need-vert-text">Your need</span>
+      <!-- Breathing bottle in result -->
+      <svg class="need-reveal-bottle bottle-silhouette" viewBox="0 0 80 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="28" y="3" width="24" height="32" rx="1"
+          fill="rgba(200,50,30,0.06)" stroke="rgba(200,50,30,0.4)" stroke-width="0.8"/>
+        <rect x="32" y="35" width="16" height="20" rx="1"
+          fill="rgba(200,50,30,0.04)" stroke="rgba(200,50,30,0.3)" stroke-width="0.7"/>
+        <path d="M 32 55 Q 22 68 18 80 L 16 228 Q 16 236 24 237 L 56 237 Q 64 236 64 228 L 62 80 Q 58 68 48 55 Z"
+          fill="rgba(200,50,30,0.04)" stroke="rgba(200,50,30,0.3)" stroke-width="0.7"/>
+        <line x1="24" y1="84" x2="23" y2="233" stroke="rgba(200,50,30,0.12)" stroke-width="0.5"/>
+        <rect x="34" y="128" width="32" height="56"
+          fill="none" stroke="rgba(200,50,30,0.15)" stroke-width="0.4"/>
+        <line x1="38" y1="148" x2="62" y2="148" stroke="rgba(200,50,30,0.2)" stroke-width="0.4"/>
+        <line x1="40" y1="158" x2="60" y2="158" stroke="rgba(200,50,30,0.12)" stroke-width="0.4"/>
+        <rect x="12" y="235" width="56" height="8" rx="1"
+          fill="rgba(200,50,30,0.07)" stroke="rgba(200,50,30,0.3)" stroke-width="0.7"/>
+        <ellipse cx="40" cy="165" rx="12" ry="28"
+          fill="rgba(200,50,30,0.06)"/>
+      </svg>
+    </div>
+    <div class="need-reveal-body">
+      <p class="need-prefix">You want this scent because you need</p>
+      <div class="need-word" id="needWord"></div>
+      <div class="scent-name-reveal" id="scentNameReveal"></div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="result-body">
+    <div class="result-col">
+      <span class="r-label">The scent</span>
+      <p class="r-tagline" id="rTagline"></p>
+
+      <div class="notes-block">
+        <div class="note-row"><span class="n-tier">Top</span><span class="n-val" id="rTop"></span></div>
+        <div class="note-row"><span class="n-tier">Heart</span><span class="n-val" id="rHeart"></span></div>
+        <div class="note-row"><span class="n-tier">Base</span><span class="n-val" id="rBase"></span></div>
+      </div>
+
+      <span class="r-label">The object</span>
+      <p class="bottle-text" id="rBottle"></p>
+
+      <!-- Per-diagnosis bottle silhouette -->
+      <div class="result-bottle-display" id="resultBottleWrap" aria-hidden="true"></div>
+    </div>
+
+    <div class="result-col">
+      <div class="truth-box">
+        <p class="truth-text" id="rTruth"></p>
+      </div>
+
+      <span class="r-label">Who else buys this</span>
+      <p class="who-text" id="rWho"></p>
+    </div>
+  </div>
+
+  <!-- Reset -->
+  <div class="reset-row">
+    <div class="reset-row-spacer"></div>
+    <div class="reset-row-body">
+      <span class="reset-note">Every diagnosis is unique. Every need is human.</span>
+      <button class="reset-btn" id="resetBtn">Try a different answer</button>
+    </div>
+  </div>
+
+</section>
+
+<section class="collection hidden" id="collectionSection">
+  <div class="collection-spacer"></div>
+  <div class="collection-body">
+
+    <div class="collection-header reveal">
+      <h2 class="collection-title">The <span>Collection</span></h2>
+      <p class="collection-subtitle">Three scents. Three needs. None of them named after a place in France.</p>
+    </div>
+
+    <div class="collection-grid">
+
+      <!-- 001: TO TAKE UP SPACE -->
+      <div class="col-item reveal">
+        <div class="col-bottle-stage">
+          <svg viewBox="0 0 120 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="32" y="4" width="56" height="44" rx="1"
+              fill="rgba(237,232,223,0.05)" stroke="rgba(237,232,223,0.3)" stroke-width="1"/>
+            <rect x="38" y="10" width="44" height="32" rx="1"
+              fill="none" stroke="rgba(237,232,223,0.1)" stroke-width="0.6"/>
+            <rect x="40" y="48" width="40" height="24" rx="1"
+              fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.22)" stroke-width="0.9"/>
+            <path d="M 40 72 Q 22 84 18 96 L 18 282 L 102 282 L 102 96 Q 98 84 80 72 Z"
+              fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.22)" stroke-width="0.9"/>
+            <line x1="28" y1="100" x2="28" y2="278" stroke="rgba(237,232,223,0.08)" stroke-width="0.6"/>
+            <line x1="92" y1="100" x2="92" y2="278" stroke="rgba(237,232,223,0.05)" stroke-width="0.5"/>
+            <rect x="24" y="148" width="72" height="80"
+              fill="none" stroke="rgba(237,232,223,0.14)" stroke-width="0.6"/>
+            <line x1="30" y1="172" x2="90" y2="172" stroke="rgba(237,232,223,0.22)" stroke-width="0.5"/>
+            <line x1="34" y1="185" x2="86" y2="185" stroke="rgba(237,232,223,0.11)" stroke-width="0.4"/>
+            <line x1="34" y1="196" x2="80" y2="196" stroke="rgba(237,232,223,0.11)" stroke-width="0.4"/>
+            <line x1="30" y1="218" x2="90" y2="218" stroke="rgba(237,232,223,0.09)" stroke-width="0.4"/>
+            <rect x="14" y="280" width="92" height="12" rx="1"
+              fill="rgba(237,232,223,0.08)" stroke="rgba(237,232,223,0.22)" stroke-width="0.9"/>
+            <ellipse cx="60" cy="200" rx="24" ry="50" fill="rgba(200,50,30,0.05)"/>
+          </svg>
+        </div>
+        <span class="col-edition">Edition — 001</span>
+        <h3 class="col-need">TO TAKE UP SPACE</h3>
+        <p class="col-scent-name">First In The Room</p>
+        <div class="col-divider"></div>
+        <p class="col-notes">
+          Black pepper · Smoked iris<br>
+          Leather · Dark amber<br>
+          Cedarwood
+        </p>
+        <p class="col-availability">50ml · Numbered · Available now</p>
+      </div>
+
+      <!-- 002: TO BE FOUND -->
+      <div class="col-item reveal">
+        <div class="col-bottle-stage">
+          <svg viewBox="0 0 100 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="18" rx="18" ry="18"
+              fill="rgba(237,232,223,0.05)" stroke="rgba(237,232,223,0.28)" stroke-width="0.9"/>
+            <ellipse cx="50" cy="18" rx="12" ry="12"
+              fill="none" stroke="rgba(237,232,223,0.1)" stroke-width="0.5"/>
+            <rect x="40" y="36" width="20" height="26" rx="1"
+              fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.2)" stroke-width="0.8"/>
+            <path d="M 40 62 Q 28 76 26 90 L 24 290 Q 24 300 32 301 L 68 301 Q 76 300 76 290 L 74 90 Q 72 76 60 62 Z"
+              fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.2)" stroke-width="0.8"/>
+            <line x1="32" y1="94" x2="31" y2="297" stroke="rgba(237,232,223,0.08)" stroke-width="0.5"/>
+            <line x1="68" y1="94" x2="69" y2="297" stroke="rgba(237,232,223,0.05)" stroke-width="0.4"/>
+            <rect x="28" y="164" width="44" height="80"
+              fill="none" stroke="rgba(237,232,223,0.13)" stroke-width="0.5"/>
+            <line x1="32" y1="186" x2="68" y2="186" stroke="rgba(237,232,223,0.2)" stroke-width="0.5"/>
+            <line x1="34" y1="198" x2="66" y2="198" stroke="rgba(237,232,223,0.1)" stroke-width="0.4"/>
+            <line x1="34" y1="209" x2="62" y2="209" stroke="rgba(237,232,223,0.1)" stroke-width="0.4"/>
+            <line x1="32" y1="232" x2="68" y2="232" stroke="rgba(237,232,223,0.08)" stroke-width="0.3"/>
+            <rect x="20" y="299" width="60" height="9" rx="1"
+              fill="rgba(237,232,223,0.07)" stroke="rgba(237,232,223,0.2)" stroke-width="0.8"/>
+            <ellipse cx="50" cy="224" rx="14" ry="40" fill="rgba(200,50,30,0.04)"/>
+          </svg>
+        </div>
+        <span class="col-edition">Edition — 002</span>
+        <h3 class="col-need">TO BE FOUND</h3>
+        <p class="col-scent-name">Still Here</p>
+        <div class="col-divider"></div>
+        <p class="col-notes">
+          Rain-wet stone · Green cardamom<br>
+          Skin musk · Soft tobacco<br>
+          Vetiver · Grey ambergris
+        </p>
+        <p class="col-availability">50ml · Numbered · Available now</p>
+      </div>
+
+      <!-- 003: PROOF OF ARRIVAL -->
+      <div class="col-item reveal">
+        <div class="col-bottle-stage">
+          <svg viewBox="0 0 130 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 44 4 L 86 4 L 90 14 L 86 44 L 44 44 L 40 14 Z"
+              fill="rgba(237,232,223,0.06)" stroke="rgba(237,232,223,0.28)" stroke-width="0.9"/>
+            <path d="M 48 8 L 82 8 L 86 16 L 82 40 L 48 40 L 44 16 Z"
+              fill="none" stroke="rgba(237,232,223,0.1)" stroke-width="0.5"/>
+            <rect x="48" y="44" width="34" height="8" rx="1"
+              fill="rgba(200,150,60,0.12)" stroke="rgba(200,150,60,0.35)" stroke-width="0.9"/>
+            <rect x="50" y="52" width="30" height="16" rx="1"
+              fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.18)" stroke-width="0.8"/>
+            <path d="M 50 68 Q 30 82 24 100 L 20 256 Q 20 266 30 268 L 100 268 Q 110 266 110 256 L 106 100 Q 100 82 80 68 Z"
+              fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.2)" stroke-width="0.9"/>
+            <line x1="24" y1="108" x2="106" y2="108" stroke="rgba(237,232,223,0.07)" stroke-width="0.5"/>
+            <line x1="32" y1="112" x2="30" y2="262" stroke="rgba(237,232,223,0.07)" stroke-width="0.6"/>
+            <line x1="98" y1="112" x2="100" y2="262" stroke="rgba(237,232,223,0.05)" stroke-width="0.4"/>
+            <rect x="26" y="138" width="78" height="88"
+              fill="none" stroke="rgba(237,232,223,0.13)" stroke-width="0.6"/>
+            <line x1="32" y1="160" x2="98" y2="160" stroke="rgba(237,232,223,0.22)" stroke-width="0.6"/>
+            <line x1="36" y1="173" x2="94" y2="173" stroke="rgba(237,232,223,0.1)" stroke-width="0.4"/>
+            <line x1="36" y1="184" x2="88" y2="184" stroke="rgba(237,232,223,0.1)" stroke-width="0.4"/>
+            <line x1="32" y1="212" x2="98" y2="212" stroke="rgba(237,232,223,0.09)" stroke-width="0.4"/>
+            <rect x="18" y="262" width="94" height="8" rx="1"
+              fill="rgba(200,150,60,0.1)" stroke="rgba(200,150,60,0.28)" stroke-width="0.8"/>
+            <rect x="14" y="268" width="102" height="10" rx="1"
+              fill="rgba(237,232,223,0.08)" stroke="rgba(237,232,223,0.2)" stroke-width="0.9"/>
+            <ellipse cx="65" cy="192" rx="26" ry="48" fill="rgba(200,130,30,0.05)"/>
+          </svg>
+        </div>
+        <span class="col-edition">Edition — 003</span>
+        <h3 class="col-need">PROOF OF ARRIVAL</h3>
+        <p class="col-scent-name">Earned</p>
+        <div class="col-divider"></div>
+        <p class="col-notes">
+          Bergamot rind · Ozone<br>
+          Suede · Golden woods<br>
+          Sandalwood · Clean musk
+        </p>
+        <p class="col-availability">50ml · Numbered · Available now</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============================================
+     FOOTER
+============================================ -->
+<footer>
+  <div class="footer-spacer"><div class="f-dot"></div></div>
+  <div class="footer-body">
+    <div class="f-logo">BE<span>CAUSE</span></div>
+    <div class="f-center">Honest perfume for dishonest times.</div>
+    <div class="f-right">
+      Est. London, 2026<br>
+      AI-diagnosed · Human-rooted<br>
+      All diagnoses accurate
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================
+     JAVASCRIPT
+============================================ -->
+<script>
+
+/* ——— CURSOR ——— */
+const dot  = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+let trailTimer = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  dot.style.left  = mx + 'px';
+  dot.style.top   = my + 'px';
+
+  // Spawn trail every 80ms
+  const now = Date.now();
+  if (now - trailTimer > 80) {
+    trailTimer = now;
+    const t = document.createElement('div');
+    t.className = 'trail';
+    t.style.left = mx + 'px';
+    t.style.top  = my + 'px';
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 600);
+  }
+});
+
+(function animateRing() {
+  rx += (mx - rx) * 0.11;
+  ry += (my - ry) * 0.11;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animateRing);
+})();
+
+document.querySelectorAll('button, input, textarea, a').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('expand'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('expand'));
+});
+
+/* ——— SCROLL REVEAL ——— */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      // Stagger siblings
+      const siblings = e.target.parentElement.querySelectorAll('.reveal');
+      siblings.forEach((s, i) => {
+        setTimeout(() => s.classList.add('in'), i * 120);
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ——— TYPEWRITER ——— */
+function typeWriter(el, text, speed = 16) {
+  return new Promise(resolve => {
+    el.textContent = '';
+    let i = 0;
+    const t = setInterval(() => {
+      if (i < text.length) el.textContent += text[i++];
+      else { clearInterval(t); resolve(); }
+    }, speed);
+  });
+}
+
+/* ——— DIAGNOSIS ID ——— */
+let diagCount = Math.floor(Math.random() * 900) + 100;
+
+/* ——— BOTTLE SVGs per diagnosis ——— */
+const BOTTLE_SVGS = [
+  // Diagnosis 0 — TO TAKE UP SPACE: bold rectangular, flat cap, strong shoulders
+  `<svg viewBox="0 0 120 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Flat rectangular cap -->
+    <rect x="32" y="4" width="56" height="44" rx="1"
+      fill="rgba(237,232,223,0.05)" stroke="rgba(237,232,223,0.25)" stroke-width="1"/>
+    <rect x="38" y="10" width="44" height="32" rx="1"
+      fill="none" stroke="rgba(237,232,223,0.1)" stroke-width="0.6"/>
+    <!-- Wide neck -->
+    <rect x="40" y="48" width="40" height="24" rx="1"
+      fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.2)" stroke-width="0.9"/>
+    <!-- Very wide body — commanding -->
+    <path d="M 40 72 Q 22 84 18 96 L 18 282 L 102 282 L 102 96 Q 98 84 80 72 Z"
+      fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.2)" stroke-width="0.9"/>
+    <!-- Inner refraction lines -->
+    <line x1="28" y1="100" x2="28" y2="278" stroke="rgba(237,232,223,0.07)" stroke-width="0.6"/>
+    <line x1="92" y1="100" x2="92" y2="278" stroke="rgba(237,232,223,0.05)" stroke-width="0.5"/>
+    <!-- Label — wide, assertive -->
+    <rect x="24" y="144" width="72" height="80"
+      fill="none" stroke="rgba(237,232,223,0.12)" stroke-width="0.6"/>
+    <line x1="30" y1="168" x2="90" y2="168" stroke="rgba(237,232,223,0.18)" stroke-width="0.5"/>
+    <line x1="34" y1="180" x2="86" y2="180" stroke="rgba(237,232,223,0.1)" stroke-width="0.4"/>
+    <line x1="34" y1="190" x2="80" y2="190" stroke="rgba(237,232,223,0.1)" stroke-width="0.4"/>
+    <line x1="30" y1="210" x2="90" y2="210" stroke="rgba(237,232,223,0.08)" stroke-width="0.4"/>
+    <!-- Heavy base -->
+    <rect x="14" y="280" width="92" height="12" rx="1"
+      fill="rgba(237,232,223,0.08)" stroke="rgba(237,232,223,0.2)" stroke-width="0.9"/>
+    <!-- Glow -->
+    <ellipse cx="60" cy="200" rx="24" ry="50" fill="rgba(200,50,30,0.04)"/>
+  </svg>`,
+
+  // Diagnosis 1 — TO BE FOUND: tall narrow, round stopper, slightly soft
+  `<svg viewBox="0 0 100 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Round stopper -->
+    <ellipse cx="50" cy="18" rx="18" ry="18"
+      fill="rgba(237,232,223,0.05)" stroke="rgba(237,232,223,0.22)" stroke-width="0.9"/>
+    <ellipse cx="50" cy="18" rx="12" ry="12"
+      fill="none" stroke="rgba(237,232,223,0.09)" stroke-width="0.5"/>
+    <!-- Slender neck -->
+    <rect x="40" y="36" width="20" height="26" rx="1"
+      fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.18)" stroke-width="0.8"/>
+    <!-- Tall narrow body -->
+    <path d="M 40 62 Q 28 76 26 90 L 24 290 Q 24 300 32 301 L 68 301 Q 76 300 76 290 L 74 90 Q 72 76 60 62 Z"
+      fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.18)" stroke-width="0.8"/>
+    <!-- Refraction -->
+    <line x1="32" y1="94" x2="31" y2="297" stroke="rgba(237,232,223,0.07)" stroke-width="0.5"/>
+    <line x1="68" y1="94" x2="69" y2="297" stroke="rgba(237,232,223,0.05)" stroke-width="0.4"/>
+    <!-- Label — narrow, intimate -->
+    <rect x="28" y="160" width="44" height="80"
+      fill="none" stroke="rgba(237,232,223,0.1)" stroke-width="0.5"/>
+    <line x1="32" y1="182" x2="68" y2="182" stroke="rgba(237,232,223,0.16)" stroke-width="0.5"/>
+    <line x1="34" y1="194" x2="66" y2="194" stroke="rgba(237,232,223,0.09)" stroke-width="0.4"/>
+    <line x1="34" y1="204" x2="62" y2="204" stroke="rgba(237,232,223,0.09)" stroke-width="0.4"/>
+    <line x1="32" y1="228" x2="68" y2="228" stroke="rgba(237,232,223,0.07)" stroke-width="0.3"/>
+    <!-- Base -->
+    <rect x="20" y="299" width="60" height="9" rx="1"
+      fill="rgba(237,232,223,0.07)" stroke="rgba(237,232,223,0.18)" stroke-width="0.8"/>
+    <!-- Soft glow -->
+    <ellipse cx="50" cy="220" rx="14" ry="40" fill="rgba(200,50,30,0.03)"/>
+  </svg>`,
+
+  // Diagnosis 2 — PROOF OF ARRIVAL: classic flacon, wide shoulders, brass-collar detail
+  `<svg viewBox="0 0 130 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Faceted cap — suggests craft -->
+    <path d="M 44 4 L 86 4 L 90 14 L 86 44 L 44 44 L 40 14 Z"
+      fill="rgba(237,232,223,0.06)" stroke="rgba(237,232,223,0.24)" stroke-width="0.9"/>
+    <path d="M 48 8 L 82 8 L 86 16 L 82 40 L 48 40 L 44 16 Z"
+      fill="none" stroke="rgba(237,232,223,0.09)" stroke-width="0.5"/>
+    <!-- Neck with brass collar detail -->
+    <rect x="48" y="44" width="34" height="8" rx="1"
+      fill="rgba(200,150,60,0.1)" stroke="rgba(200,150,60,0.3)" stroke-width="0.9"/>
+    <rect x="50" y="52" width="30" height="16" rx="1"
+      fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.16)" stroke-width="0.8"/>
+    <!-- Classic flacon body — wider, confident -->
+    <path d="M 50 68 Q 30 82 24 100 L 20 256 Q 20 266 30 268 L 100 268 Q 110 266 110 256 L 106 100 Q 100 82 80 68 Z"
+      fill="rgba(237,232,223,0.04)" stroke="rgba(237,232,223,0.18)" stroke-width="0.9"/>
+    <!-- Shoulder cut detail -->
+    <line x1="24" y1="108" x2="106" y2="108" stroke="rgba(237,232,223,0.07)" stroke-width="0.5"/>
+    <!-- Refraction -->
+    <line x1="32" y1="112" x2="30" y2="262" stroke="rgba(237,232,223,0.07)" stroke-width="0.6"/>
+    <line x1="98" y1="112" x2="100" y2="262" stroke="rgba(237,232,223,0.05)" stroke-width="0.4"/>
+    <!-- Label — generous, earned -->
+    <rect x="26" y="136" width="78" height="88"
+      fill="none" stroke="rgba(237,232,223,0.11)" stroke-width="0.6"/>
+    <line x1="32" y1="158" x2="98" y2="158" stroke="rgba(237,232,223,0.18)" stroke-width="0.6"/>
+    <line x1="36" y1="170" x2="94" y2="170" stroke="rgba(237,232,223,0.1)" stroke-width="0.4"/>
+    <line x1="36" y1="180" x2="88" y2="180" stroke="rgba(237,232,223,0.1)" stroke-width="0.4"/>
+    <line x1="32" y1="208" x2="98" y2="208" stroke="rgba(237,232,223,0.08)" stroke-width="0.4"/>
+    <!-- Second brass collar at base of body -->
+    <rect x="18" y="262" width="94" height="8" rx="1"
+      fill="rgba(200,150,60,0.08)" stroke="rgba(200,150,60,0.22)" stroke-width="0.8"/>
+    <!-- Heavy base -->
+    <rect x="14" y="268" width="102" height="10" rx="1"
+      fill="rgba(237,232,223,0.08)" stroke="rgba(237,232,223,0.18)" stroke-width="0.9"/>
+    <!-- Warm amber glow -->
+    <ellipse cx="65" cy="190" rx="26" ry="48" fill="rgba(200,130,30,0.04)"/>
+  </svg>`
+];
+
+/* ——— PRE-WRITTEN DIAGNOSES ——— */
+const DIAGNOSES = [
+  {
+    need:        "TO TAKE UP SPACE",
+    scent_name:  "First In The Room",
+    tagline:     "For the person who learned to make themselves smaller, and won't anymore.",
+    top_notes:   "Cold glass, black pepper, the specific weight of a silent entrance",
+    heart_notes: "Smoked iris, leather warmed by skin, held breath",
+    base_notes:  "Dark amber, cedarwood, the satisfaction of a door opening",
+    real_reason: "You have spent a long time being grateful for the room you were given. Now you want to be the reason people notice when you enter — not because you're loud, but because the atmosphere changes. This is the scent of someone who has stopped apologising for existing at full volume.",
+    who_buys:    "People who were told to be quieter at the exact moment they had something worth saying. They don't wear this to be aggressive — they wear it to remind themselves, before anyone else, that they have arrived. They know exactly what they're doing.",
+    bottle:      "Matte black glass, rectangular, weighted at the base. No ornamentation. The cap requires a deliberate quarter-turn to open — a small act of intention before every wear."
+  },
+  {
+    need:        "TO BE FOUND",
+    scent_name:  "Still Here",
+    tagline:     "A signal, worn on skin, for the person who has not yet appeared.",
+    top_notes:   "Rain-wet stone, green cardamom, the cold side of a pillow",
+    heart_notes: "Skin musk, soft tobacco, something that smells almost like someone else's coat",
+    base_notes:  "Vetiver, grey ambergris, the particular quiet of 11pm on a Sunday",
+    real_reason: "You are not lonely in the way most people mean the word. You are specifically waiting — for a conversation that goes somewhere, for a person who notices the details, for evidence that the version of you that exists in private is legible to at least one other human being. This scent is the signal you leave in a room after you've left it.",
+    who_buys:    "People who are excellent company and come home to silence. They are frequently described as independent, which is true, and which is also not the whole truth. They buy this scent and wear it alone as often as they wear it out, which tells you everything.",
+    bottle:      "Frosted pale grey glass, slightly taller than expected, narrow enough to disappear in a coat pocket. The label is embossed, not printed — you can read it with your eyes closed."
+  },
+  {
+    need:        "PROOF OF ARRIVAL",
+    scent_name:  "Earned",
+    tagline:     "Because you didn't get here by accident, and you want them to know it.",
+    top_notes:   "Bergamot rind, ozone, the sharpness of a freshly opened letter",
+    heart_notes: "Suede, golden woods, the particular warmth of a room you paid for yourself",
+    base_notes:  "Sandalwood, clean musk, something that smells like a decision that paid off",
+    real_reason: "You know exactly how far you've come, even if no one else does. This isn't about status in the way that word gets used — it's about the private satisfaction of being somewhere you weren't supposed to be, by people who didn't expect you, and belonging there anyway. You wear this as evidence, mostly to yourself.",
+    who_buys:    "First-generation everything. People who have rehearsed the handshake, researched the restaurant, and still feel the ghost of imposter syndrome in rooms where they've long since earned their seat. They are the most competent people in most rooms they enter, and they work harder than anyone around them suspects.",
+    bottle:      "Deep amber glass, the colour of aged whiskey held to light. Solid, satisfying to hold, with a brass collar at the neck. Feels expensive without announcing it — which is exactly the point."
+  }
+];
+
+// Start at a random index so first result varies between sessions
+let diagnosisIndex = Math.floor(Math.random() * DIAGNOSES.length);
+
+/* ——— GENERATE (offline) ——— */
+async function generate() {
+  const q1 = document.getElementById('q1').value.trim();
+  const q2 = document.getElementById('q2').value.trim();
+  const q3 = document.getElementById('q3').value.trim();
+  const filled = [q1, q2, q3].filter(q => q.length > 0);
+
+  if (filled.length < 2) {
+    const btn = document.getElementById('diagnoseBtn');
+    btn.style.transform = 'translateX(-6px)';
+    setTimeout(() => { btn.style.transform = 'translateX(6px)'; }, 80);
+    setTimeout(() => { btn.style.transform = 'translateX(-4px)'; }, 160);
+    setTimeout(() => { btn.style.transform = 'translateX(0)'; }, 240);
+    return;
+  }
+
+  const btn = document.getElementById('diagnoseBtn');
+  btn.disabled = true;
+  document.getElementById('loadingBar').classList.add('active');
+  document.getElementById('resultSection').classList.remove('show');
+
+  // Deliberate thinking pause
+  await new Promise(res => setTimeout(res, 1800));
+
+  // Pick this diagnosis, then advance for next time
+  const idx = diagnosisIndex % DIAGNOSES.length;
+  const r   = DIAGNOSES[idx];
+  diagnosisIndex++;
+
+  document.getElementById('loadingBar').classList.remove('active');
+
+  // Inject the matching bottle SVG
+  const bottleWrap = document.getElementById('resultBottleWrap');
+  bottleWrap.innerHTML = BOTTLE_SVGS[idx];
+  bottleWrap.classList.remove('visible');
+  // Small delay then fade in
+  setTimeout(() => bottleWrap.classList.add('visible'), 200);
+
+  // Show result section
+  const sec = document.getElementById('resultSection');
+  sec.classList.add('show');
+
+  // Diagnosis ID
+  diagCount++;
+  document.getElementById('diagnosisId').textContent =
+    `BECAUSE / ${String(diagCount).padStart(4,'0')}`;
+
+  setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+
+  // SLAM the need word in
+  const needEl = document.getElementById('needWord');
+  needEl.textContent = r.need;
+  needEl.classList.remove('slam');
+  void needEl.offsetWidth;
+  needEl.classList.add('slam');
+
+  // Sequence the rest
+  await new Promise(res => setTimeout(res, 400));
+  await typeWriter(document.getElementById('scentNameReveal'), r.scent_name, 55);
+  await typeWriter(document.getElementById('rTagline'), r.tagline, 22);
+
+  document.getElementById('rTop').textContent   = r.top_notes;
+  document.getElementById('rHeart').textContent = r.heart_notes;
+  document.getElementById('rBase').textContent  = r.base_notes;
+
+  await typeWriter(document.getElementById('rTruth'), r.real_reason, 13);
+  await typeWriter(document.getElementById('rWho'),   r.who_buys, 13);
+  await typeWriter(document.getElementById('rBottle'), r.bottle, 15);
+
+  // Reveal the collection only after a result is generated
+  const col = document.getElementById('collectionSection');
+  if (col) col.classList.remove('hidden');
+
+  btn.disabled = false;
+}
+
+document.getElementById('diagnoseBtn').addEventListener('click', generate);
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  // Hide result cleanly
+  document.getElementById('resultSection').classList.remove('show');
+  // Clear all fields
+  document.getElementById('q1').value = '';
+  document.getElementById('q2').value = '';
+  document.getElementById('q3').value = '';
+  // Clear bottle
+  const bw = document.getElementById('resultBottleWrap');
+  bw.classList.remove('visible');
+  setTimeout(() => { bw.innerHTML = ''; }, 300);
+  // Re-enable button in case it was mid-process
+  document.getElementById('diagnoseBtn').disabled = false;
+  document.getElementById('loadingBar').classList.remove('active');
+  // Hide collection again until next generation
+  const col = document.getElementById('collectionSection');
+  if (col) col.classList.add('hidden');
+  // Scroll back up to questions
+  document.querySelector('.questions-section').scrollIntoView({ behavior: 'smooth' });
+});
+
+</script>
+</body>
+</html>
